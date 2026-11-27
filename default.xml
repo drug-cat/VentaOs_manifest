@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- مخازن رسمی seL4 -->
+  <remote name="seL4" fetch="https://github.com/seL4" />
+  <remote name="sel4proj" fetch="https://github.com/seL4-projects" />
+
+  <!-- مخزن اختصاصی کدهای سیستم‌عامل شما -->
+  <remote name="your-org" fetch="https://github.com/YOUR-GITHUB-USERNAME" />
+
+  <default revision="master" remote="seL4" />
+
+  <!-- کرنل seL4 -->
+  <project name="seL4.git" path="kernel" />
+
+  <!-- ابزارهای ساخت و اسکریپت‌های اولیه -->
+  <project name="seL4_tools.git" path="tools/seL4">
+    <linkfile src="cmake-tool/init-build.sh" dest="init-build.sh" />
+  </project>
+
+  <!-- کتابخانه‌های پایه سطح کاربر -->
+  <project name="sel4runtime.git" path="projects/sel4runtime" />
+  <project name="musllibc.git" path="projects/musllibc" revision="sel4" />
+  <project name="seL4_libs.git" path="projects/seL4_libs" />
+  <project name="util_libs.git" path="projects/util_libs" />
+
+  <!-- ⚠️ این بخش را بعداً که کد اختصاصی‌تان را ساختید فعال کنید -->
+  <!--
+  <project name="your-os-apps.git" path="projects/your-os-apps" remote="your-org" revision="main" />
+  -->
+</manifest>
+
